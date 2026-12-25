@@ -5,13 +5,15 @@
 We prove the conjecture of Alvarez et al. (arXiv:2611.37654v1, §4(f), p. 11) that the cyclic snap convergence factor C_N increases strictly for N ≥ 3, by varying the exponent in a reciprocal equation. Order the distinct nonconstant root moduli from largest to smallest. At each fixed rank the modulus and its Nth power both increase strictly with N. We sharpen the shuffle asymptotic of Angel, Peres and Wilson to obtain C_{N+1} − C_N ∼ 12π²/N⁴.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25616065](https://doi.org/10.5281/zenodo.25616065)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25616064](https://doi.org/10.5281/zenodo.25616064)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [alvarez-et-al-2026-cyclic-snap-rate-monotonicity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/alvarez-et-al-2026-cyclic-snap-rate-monotonicity?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of the cyclic snap rate conjecture of Alvarez et al.. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/alvarez-et-al-2026-cyclic-snap-rate-monotonicity?version=1
+Haobo Ma, Wenlin Zhang (2026). Proof of the cyclic snap rate conjecture of Alvarez et al.. Mathesis, version 1. https://doi.org/10.5281/zenodo.25616065
 
 ## Statement progress
 
