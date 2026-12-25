@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 81744,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "e47815319811b9dd6d3109be298a38a685623f5190d761249e23f331fa140644",
+      "sha256": "e47815319811b9dd6d3109be298a38a685623f5190d761249e23f331fa140644"
+    },
+    "source": {
+      "bytes": 7087,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "e132b5c26652aa4ae32cc16ee6955eaa24585104eeab89af08f0778ec23d5e47",
+      "sha256": "e132b5c26652aa4ae32cc16ee6955eaa24585104eeab89af08f0778ec23d5e47"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove the conjecture of Alvarez et al. (arXiv:2611.37654v1, §4(f), p. 11) that the cyclic snap convergence factor C_N increases strictly for N ≥ 3, by varying the exponent in a reciprocal equation. Order the distinct nonconstant root moduli from largest to smallest. At each fixed rank the modulus and its Nth power both increase strictly with N. We sharpen the shuffle asymptotic of Angel, Peres and Wilson to obtain C_{N+1} − C_N ∼ 12π²/N⁴.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1/D5/S3/Zeros/CyclicSnapMonotonicity.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 81744,
+      "sha256": "e47815319811b9dd6d3109be298a38a685623f5190d761249e23f331fa140644",
+      "url": "/api/v1/collected-papers/alvarez-et-al-2026-cyclic-snap-rate-monotonicity/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T22:53:39.200112792Z",
+    "record": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity",
+    "repository_name": "10.5281-zenodo.25616064-proof-of-the-cyclic-snap-rate-conjecture-of-alvarez-et-al",
+    "source": {
+      "bytes": 7087,
+      "sha256": "e132b5c26652aa4ae32cc16ee6955eaa24585104eeab89af08f0778ec23d5e47",
+      "url": "/api/v1/collected-papers/alvarez-et-al-2026-cyclic-snap-rate-monotonicity/files/source?version=1"
+    },
+    "title": "Proof of the cyclic snap rate conjecture of Alvarez et al.",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T22:53:39.200112792Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity"
+  }
+}

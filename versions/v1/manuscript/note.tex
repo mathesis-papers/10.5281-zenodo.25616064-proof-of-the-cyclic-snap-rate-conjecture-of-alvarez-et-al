@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of the cyclic snap rate conjecture of Alvarez et al.},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Polygon dynamics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the cyclic snap rate conjecture\\of Alvarez et al.}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the conjecture of Alvarez et al.\ (arXiv:2611.37654v1, \S4(f),
+p.~11) that the cyclic snap convergence factor $C_N$ increases strictly
+for $N\ge3$, by varying the exponent in a reciprocal equation.
+Order the distinct nonconstant root moduli from largest to smallest.
+At each fixed rank the modulus and its $N$th power both increase strictly
+with $N$. We sharpen the shuffle asymptotic of Angel, Peres and Wilson
+to obtain $C_{N+1}-C_N\sim12\pi^2/N^4$.
+\end{abstract}
+
+\section{One update and one sweep}
+Cyclic snap replaces each vertex of an $N$-gon in turn by the midpoint
+of its two current neighbors \cite[Definition~1.1, p.~1]{snap}.
+Alvarez et al.\ write in \cite[\S4(f), p.~11]{snap}
+\begin{quote}
+\textquotedblleft We suspect that the convergence rate $C_N$ increases in $N$, but we did
+not find a proof.\textquotedblright
+\end{quote}
+We prove strict increase for all $N\ge3$. The comparison persists
+even if the larger polygon gets one extra update at each sweep.
+
+For a single coordinate, let $a_j$ be its value at the vertex just
+updated at step $j$. The two neighbors were last updated one and
+$N-1$ steps earlier. Thus $2a_j=a_{j-1}+a_{j-N+1}$ once a sweep
+has elapsed \cite[p.~7]{snap}. Removing the constant mode gives
+\[
+ 2X^{N-1}-X^{N-2}-1=(X-1)P_N(X),\qquad
+ P_N(X)=2X^{N-2}+\sum_{\ell=0}^{N-3}X^\ell .
+\]
+The largest root modulus $C_N$ of $P_N$ is the generic convergence factor per update
+\cite[p.~10]{snap}. A mode $\lambda^j$ acquires the multiplier
+$\lambda^N$ in a sweep of $N$ updates \cite[\S5, p.~11]{snap}.
+Alvarez et al.\ prove $0<C_N<1$ and $C_N\to1$
+\cite[Lemma~3.2 and Proposition~3.4]{snap}.
+
+\begin{theorem}\label{main}
+For integers $N\ge3$, the complex roots of
+$P_N(X)=2X^{N-2}+\sum_{\ell=0}^{N-3}X^\ell$ have exactly
+$h_N=\lfloor(N-1)/2\rfloor$ distinct moduli.
+List them in decreasing order as $R_{N,1},\ldots,R_{N,h_N}$,
+so $C_N=R_{N,1}$. For $1\le k\le h_N$,
+\[
+ R_{N,k}<R_{N+1,k},\qquad R_{N,k}^{\,N}<R_{N+1,k}^{\,N+1}.
+\]
+For each fixed positive integer $k$, as $N\to\infty$,
+\[
+ 1-R_{N,k}=\frac{4\pi^2 k^2}{N^3}+O_k(N^{-5}),\qquad
+ R_{N+1,k}-R_{N,k}\sim\frac{12\pi^2 k^2}{N^4}.
+\]
+\end{theorem}
+
+\paragraph{The same polynomial in shuffling.}
+For overlapping cycles of lengths $N$ and $N-1$, Jonasson's equation
+\cite[\S4.1.2, p.~17]{jon} with shuffle parameter $1$ becomes
+\[
+ (2\lambda-1)(2\lambda^{N-1}-1)-1=2\lambda(\lambda-1)P_N(\lambda)=0 .
+\]
+Thus the single-card chain has absolute spectral gap $1-C_N$.
+Angel, Peres and Wilson
+\cite[Theorem~3, pp.~4--5, and (2), p.~7]{apw} give $1-C_N\sim4\pi^2/N^3$ at $p/q=0$ and shuffle parameter $1$.
+The sharper bound \cite[p.~13, before the proof of Theorem~4]{apw} has error
+$O(N^{1/2}\gamma^{3/2})$, where \cite[(1), p.~5]{apw} gives
+\[
+ \gamma=\frac{\pi^2}{2N^2}\min_{j\in\mathbb Z\setminus\{0\}}
+ \left(\frac{j^2}N+4N\,\mathrm{dist}\left(\frac{j(N-1)}{2N},\mathbb Z\right)^2\right).
+\]
+For $N\ge11$, precisely $j=\pm2$ minimize the bracket, giving $8/N$
+\cite[proof of Theorem~2(ii), p.~14]{apw}. Thus the error bound is
+$O(N^{-4})$, the scale of the adjacent difference. Theorem~\ref{main}
+reduces the error to $O(N^{-5})$ and compares every adjacent pair.
+
+The leading term also appears in Wilson's lifted shuffle
+\cite[Lemma~3, pp.~5--6]{wilson}. With $p=1/2$ and $\omega=e^{2\pi i/N}$,
+Wilson's polynomial $f$ satisfies $2f(\omega X)=X(X-1)P_N(X)$.
+Jiang \cite[Lemma~5.1, (15), p.~15]{jiang} studies a near-unit root
+and its $N$th power for large $N$.
+
+Let $E$ be the strictly lower triangular part of the cycle adjacency matrix.
+A sweep takes the coordinate vector $x$ to $y$ by $2y=Ey+E^\top x$.
+Silvestre, Hespanha and Silvestre give this Gauss--Seidel matrix
+$(2I-E)^{-1}E^\top$ in \cite[Theorem~5, (9)--(10), Fig.~1]{sil} and
+\cite[Theorem~6, (15)--(17), p.~5]{tac}.
+In simulations the sweep factor increases toward one \cite[\S V, Fig.~2, p.~6]{tac}.
+
+\paragraph{The reciprocal equation.}
+Since $P_N(0)=1$ and $P_N(1)=N$, inversion $z=1/\lambda$ gives
+\cite[proof of Lemma~3.3, p.~6]{snap}
+\begin{equation}\label{rec}
+ z^m=2-z,\qquad z\ne1,\qquad m=N-1.
+\end{equation}
+This is also the two-point renewal equation in Baxendale
+\cite[pp.~11--12, after (10)]{bax} at $\beta=1/2$.
+See Bednorz \cite[(5.9), p.~18]{bed} for the least nontrivial modulus.
+Bohl's angular formula \cite[p.~556, (2)]{bohl} counts roots inside a
+disk at fixed degree (see also \cite[p.~7, Theorem~3.2]{norms}).
+For exponents $(m,1)$ and coefficients $(1,-2)$, the fixed-degree ordering
+follows from \v Cerm\'ak, Fedorkov\'a and J\'ansk\'y
+\cite[Lemma~4.4 and Theorem~4.5, pp.~53--54]{cfj}.
+See also \cite[Corollary~4.7(ii) and Table~1, pp.~55--56]{cfj} for both parities.
+Zixuan He locates the dominant pair using the phase of $\lambda^{N-2}(2\lambda-1)$
+for $N\ge4$ \cite[proof of Theorem~2, p.~5]{area}.
+We vary $m$ continuously while keeping the phase index fixed.
+
+\section{Ordering and comparing the roots}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For integer $m\ge2$, every solution of \eqref{rec} has modulus
+$r>1$. Indeed, $2=|z^m+z|\le r^m+r$, and equality at $r=1$
+forces $z=1$. By conjugation it suffices to consider
+$z=r e^{i\theta}$ with $0\le\theta\le\pi$.
+
+\paragraph{Ordering by phase.}
+Allow real $m\ge2$. At each angle $\theta$ the equation
+\begin{equation}\label{mod}
+ r^m=|2-r e^{i\theta}|,\qquad r\ge1,
+\end{equation}
+has a unique solution. The difference of the two sides is nonpositive
+at $1$ and nonnegative at $2$. It increases strictly since the left
+side has derivative at least $2$ and the right side is $1$-Lipschitz.
+The solution increases strictly from $r=1$ at $\theta=0$, since
+$4+r^2-4r\cos\theta$ increases strictly with $\theta$ at fixed $r$.
+Thus $\Re(2-z)>0$ throughout, as $r\le2$ and $\theta=0$ gives $z=1$.
+
+Write $x=\log r$, $w=x+i\theta$ and use the principal logarithm in
+\[
+ F_m(w)=mw-\log(2-e^w),\qquad F_m'(w)=m+q,\qquad
+ q=\frac{z}{2-z}=a+ib.
+\]
+On \eqref{mod}, equivalently $\Re F_m=0$, we have
+$|q|=r^{1-m}\le1$ and $b=2r\sin\theta/|2-z|^2\ge0$.
+Since $A=m+a>0$, the implicit function theorem gives smooth dependence
+of $x$ on $(m,\theta)$, with one-sided derivatives at the boundary.
+Along this curve at fixed $m$,
+\[
+ 0=A\,\partial_\theta x-b,\qquad
+ \partial_\theta\Im F_m=A+b\,\partial_\theta x
+ =\frac{A^2+b^2}{A}>0 .
+\]
+For integral $m$ and $0<\theta<\pi$ the triangle with vertices $0,z,2$ has angles
+$\theta$ at $0$ and $-\arg(2-z)$ at $2$. Thus the interval endpoints
+in Bohl's formula for $z^m+z-2$ are $\pm\Im F_m/(2\pi)$.
+The angle sum in \cite[(4-1), p.~51]{cfj} is precisely
+$m\theta-\arg(2-z)$.
+The phase $\Im F_m$ runs from $0$ to $m\pi$.
+For integer $m$, exponentiation gives precisely the roots of
+\eqref{rec} in the closed upper half-plane at phases
+$2\pi k$, $1\le k\le\lfloor m/2\rfloor$.
+The last root is real negative when $m$ is even.
+Strict radial ordering gives the claimed count and rank after inversion.
+
+\paragraph{Holding the rank fixed.}
+For an integer $k\ge1$ and real $m\ge2k$, let $w=w_k(m)$ be the
+unique point on the curve with $F_m(w)=2\pi i k$.
+It depends smoothly on $m$ since $A>0$, including from the right
+at $\theta=\pi$ when $m=2k$. At $m=N-1$ we have $R_{N,k}=e^{-x}$.
+Differentiation gives
+\[
+ w'=-\frac{w}{m+q},\qquad x'=-\frac{xA+\theta b}{A^2+b^2}<0,
+\]
+since $x>0$. To compare sweeps, differentiate $(m+1)w$ to obtain
+$w(q-1)/(m+q)$. Its real part is
+\[
+ \frac{x((a-1)A+b^2)-(m+1)\theta b}{A^2+b^2}.
+\]
+Now $|q|<1$, so
+$(a-1)A+b^2<(a-1)(m+a)+1-a^2=-(1-a)(m-1)<0$.
+Thus $(m+1)x$ also decreases strictly, giving both inequalities.
+
+\paragraph{Fixed-rank asymptotics.}
+With $m=N-1$ we have $x\le(\log4)/m$ by \eqref{mod} and
+$m\theta=2\pi k+\arg(2-z)\le2\pi k$. Hence $w=O_k(N^{-1})$.
+Expanding $\log(2-e^w)=-w-w^2-w^3+O(w^4)$ gives
+\[
+ Nw+w^2+w^3+O(w^4)=2\pi i k .
+\]
+Writing $u=2\pi i k/N$, first $w=u+O_k(N^{-3})$ and then
+$w=u-(u^2+u^3)/N+O_k(N^{-5})$, since $w^2-u^2=O_k(N^{-4})$.
+Taking real parts yields $x=4\pi^2 k^2/N^3+O_k(N^{-5})$.
+Use $1-e^{-x}=x+O(x^2)$ for the deficit and
+$N^{-3}-(N+1)^{-3}\sim3N^{-4}$ for the gap.
+\end{proof}
+
+\section{The smallest modulus}
+The smallest modulus also tends to one \cite[p.~11]{snap}, but its rank changes with $N$.
+
+\begin{corollary}\label{min}
+For each integer $N\ge3$, let $D_N$ be the least modulus of a complex
+root of $2X^{N-2}+\sum_{\ell=0}^{N-3}X^\ell$. Then
+\[
+ D_N<D_{N+1},\qquad 1-D_N\sim\frac{\log 3}{N},
+ \qquad D_N^N\longrightarrow \frac13.
+\]
+\end{corollary}
+\begin{proof}
+Set $m=N-1$. At the last phase $2\pi\lfloor m/2\rfloor$, write the
+reciprocal root as $z=-r e^{-i\delta}$ with $r=1/D_N$ and
+$0\le\delta<\pi$. For even $m$, $\delta=0$ and the rank is unchanged
+at the next size, so Theorem~\ref{main} gives the inequality.
+
+For odd $m$, the phase equation gives
+$m\delta=\pi-\arg(2+r e^{-i\delta})$.
+Since $r\le2$, rotating $2+r e^{-i\delta}$ through $\delta/2$ gives
+nonnegative imaginary part and positive real part. Thus
+$0\le\delta\le\pi/(m-1/2)$.
+Put $s=1/D_{N+1}$, so $s^{m+1}=2+s$.
+By the strict increase of the difference in \eqref{mod},
+$r>s$ follows if $s^m<|2+s e^{-i\delta}|$. Squaring and dividing
+by $(2+s)^2$ reduces this to
+\[
+ \frac{4s}{(2+s)^2}(1-\cos\delta)<1-s^{-2}.
+\]
+For $m\ge5$ the left side is at most
+$\delta^2/4\le\pi^2/(2m-1)^2<2/(m+3)$,
+using $(2+s)^2\ge8s$ and $10(m+3)<2(2m-1)^2$.
+The right side exceeds $2/(m+3)$ since
+$s^2>3^{2/(m+1)}>1+2/(m+1)$.
+For $m=3$, the quadrilateral eigenvalues $(-1\pm i\sqrt7)/4$
+\cite[proof of Proposition~2.1, p.~4]{snap} give $r=\sqrt2$,
+and $s<\sqrt2$ because $4>2+\sqrt2$.
+
+Finally $1<r\le4^{1/m}$ and $\delta\to0$, so
+$r^m=|2+r e^{-i\delta}|\to3$. Hence $N\log r\to\log3$,
+giving both limits.
+\end{proof}
+
+\paragraph{Why keep the rank fixed?}
+As the last rank changes, the sweep factor falls from $D_4^4=1/4$ to $D_5^5<1/4$.
+Indeed, $s=1/D_5$ satisfies $s^4=2+s$, so $s>5/4$ and $s^5=2s+s^2>4$.
+
+\paragraph{Formal scope.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1/D5/S3/Zeros/CyclicSnapMonotonicity.lean}{\texttt{CyclicSnapMonotonicity.lean}},
+the Lean theorem \texttt{C\_N\_lt\_succ} proves
+$C_N<C_{N+1}$ for $N\ge3$ using the attained supremum of root moduli.
+The interpolation, rank ordering, sweep comparisons, asymptotics
+and Corollary~\ref{min} have written proofs here.
+
+Page references follow the linked PDFs.
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{snap}
+Nicolas Jose Alvarez, Jiaxuan Chen, Anna Dietrich, Steven J. Miller,
+Uihyeon Lee, Max Weinreich, and Chenzixi Zhao,
+\emph{The dynamics of cyclic snap on polygons},
+\href{https://arxiv.org/pdf/2611.37654v1}{arXiv:2611.37654v1} (2026).
+\bibitem{jon} Johan Jonasson,
+\emph{Biased random-to-top shuffling},
+\href{https://doi.org/10.1214/10505160600000097}{Ann. Appl. Probab. \textbf{16} (2006), 1034--1058}.
+\href{https://arxiv.org/pdf/math/0607124v1}{arXiv:math/0607124v1}.
+\bibitem{apw} Omer Angel, Yuval Peres and David B. Wilson,
+\emph{Card shuffling and Diophantine approximation},
+\href{https://doi.org/10.1214/07-AAP484}{Ann. Appl. Probab. \textbf{18} (2008), 1215--1231}.
+\href{https://arxiv.org/pdf/0707.2994v3}{arXiv:0707.2994v3}.
+\bibitem{wilson} David Bruce Wilson,
+\emph{Mixing Time of the Rudvalis Shuffle},
+\href{https://doi.org/10.1214/ECP.v8-1071}{Electron. Commun. Probab. \textbf{8} (2003), 77--85}.
+\href{https://arxiv.org/pdf/math/0210469v1}{arXiv:math/0210469v1}.
+\bibitem{jiang} Yunjiang Jiang,
+\emph{Cutoff and a Gaussian-shift profile for the Rudvalis shuffle},
+\href{https://arxiv.org/pdf/2611.01597v1}{arXiv:2611.01597v1 (2026)}.
+\bibitem{sil} Daniel Silvestre, Jo\~ao Hespanha and Carlos Silvestre,
+\emph{Desynchronization for Decentralized Medium Access Control based on Gauss-Seidel Iterations},
+\href{https://doi.org/10.23919/ACC.2019.8814471}{2019 American Control Conference, 4049--4054}.
+\href{https://web.ece.ucsb.edu/~hespanha/published/desync-2019.pdf}{Author version}.
+\bibitem{bax} Peter H. Baxendale,
+\emph{Renewal theory and computable convergence rates for geometrically ergodic Markov chains},
+\href{https://doi.org/10.1214/105051604000000710}{Ann. Appl. Probab. \textbf{15} (2005), 700--738}.
+\href{https://arxiv.org/pdf/math/0503515v1}{arXiv:math/0503515v1}.
+\bibitem{bed} Witold Bednorz,
+\emph{The Kendall's Theorem and its Application to the Geometric Ergodicity of Markov Chains},
+\href{https://arxiv.org/pdf/1301.1481v1}{arXiv:1301.1481v1} (2013).
+\bibitem{bohl} P. Bohl, \emph{Zur Theorie der trinomischen Gleichungen},
+\href{https://doi.org/10.1007/BF01451170}{Math. Ann. \textbf{65} (1908), 556--566}.
+\bibitem{norms}
+Thorsten Theobald and Timo de Wolff,
+\emph{Norms of roots of trinomials},
+\href{https://doi.org/10.1007/s00208-015-1323-8}{Math. Ann. \textbf{366}
+(2016), 219--247}. Numbering follows
+\href{https://arxiv.org/pdf/1411.6552v2}{arXiv:1411.6552v2}.
+\bibitem{cfj} Jan \v Cerm\'ak, Lucie Fedorkov\'a and Ji\v r\'i J\'ansk\'y,
+\emph{On moduli and arguments of roots of complex trinomials},
+\href{https://doi.org/10.2140/pjm.2024.332.39}{Pacific J. Math. \textbf{332} (2024), 39--67}.
+\bibitem{tac} Daniel Silvestre, Jo\~ao Hespanha and Carlos Silvestre,
+\emph{Fast Desynchronization Algorithms for Decentralized Medium Access Control Based on Iterative Linear Equation Solvers},
+\href{https://doi.org/10.1109/TAC.2021.3130888}{IEEE Trans. Automat. Control \textbf{67} (2022), 6219--6226}.
+\href{https://web.ece.ucsb.edu/~hespanha/published/tac21-desync.pdf}{Author version}.
+\bibitem{area} Zixuan He, \emph{Exact area decay and offset-dependent limits in sequential polygon snapping},
+\href{https://worldresearchstate.com/research/papers/WRS-P009199/v/1/}{WRS-P009199-v1} (13 December 2026).
+Zenodo record removed. See the \href{https://openalex.org/W7251488262}{OpenAlex index}.
+\end{thebibliography}
+
+\endgroup\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

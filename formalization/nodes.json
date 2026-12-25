@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:alvarez-et-al-2026-cyclic-snap-rate-monotonicity:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1/D5/S3/Zeros/CyclicSnapMonotonicity.lean"
+      },
+      "lineage": "collected:alvarez-et-al-2026-cyclic-snap-rate-monotonicity:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity",
+      "scope": "in_scope",
+      "statement": "For integers $N\\ge3$, the complex roots of\n$P_N(X)=2X^{N-2}+\\sum_{\\ell=0}^{N-3}X^\\ell$ have exactly\n$h_N=\\lfloor(N-1)/2\\rfloor$ distinct moduli.\nList them in decreasing order as $R_{N,1},\\ldots,R_{N,h_N}$,\nso $C_N=R_{N,1}$. For $1\\le k\\le h_N$,\n\\[\n R_{N,k}<R_{N+1,k},\\qquad R_{N,k}^{\\,N}<R_{N+1,k}^{\\,N+1}.\n\\]\nFor each fixed positive integer $k$, as $N\\to\\infty$,\n\\[\n 1-R_{N,k}=\\frac{4\\pi^2 k^2}{N^3}+O_k(N^{-5}),\\qquad\n R_{N+1,k}-R_{N,k}\\sim\\frac{12\\pi^2 k^2}{N^4}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of the cyclic snap rate conjecture of Alvarez et al.",
+      "toolchain": null,
+      "version": 1,
+      "work": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:alvarez-et-al-2026-cyclic-snap-rate-monotonicity:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/6f0dfa99a27c47cf8af9ffdae4bc2764cc8b83f1/D5/S3/Zeros/CyclicSnapMonotonicity.lean"
+      },
+      "lineage": "collected:alvarez-et-al-2026-cyclic-snap-rate-monotonicity:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity",
+      "scope": "in_scope",
+      "statement": "For each integer $N\\ge3$, let $D_N$ be the least modulus of a complex\nroot of $2X^{N-2}+\\sum_{\\ell=0}^{N-3}X^\\ell$. Then\n\\[\n D_N<D_{N+1},\\qquad 1-D_N\\sim\\frac{\\log 3}{N},\n \\qquad D_N^N\\longrightarrow \\frac13.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of the cyclic snap rate conjecture of Alvarez et al.",
+      "toolchain": null,
+      "version": 1,
+      "work": "alvarez-et-al-2026-cyclic-snap-rate-monotonicity"
+    }
+  ]
+}
